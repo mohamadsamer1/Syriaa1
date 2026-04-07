@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>موسوعة المحافظات السورية | Syria Encyclopedia</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <style>
+      :root {
+        --primary: #c0392b;
+        --secondary: #2c3e50;
+        --bg: #f4f7f6;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg);
+        margin: 0;
+        color: var(--secondary);
+        font-family: "Cairo", sans-serif;
+        line-height: 1.6;
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
+
+      header {
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+          url("https://i.postimg.cc/bYWKt3fq/saray-3.jpg");
+        background-size: cover;
+        background-position: center;
+        background-attachment: scroll; /* أفضل للأداء على الهواتف */
+        color: white;
+        padding: 60px 20px;
+        text-align: center;
+        border-bottom: 6px solid var(--primary);
+      }
+
+      header h1 {
+        font-size: clamp(1.5rem, 5vw, 2.5rem);
+        margin-bottom: 10px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: -30px auto 40px;
+        display: grid;
+        /* توزيع البطاقات تلقائياً حسب حجم الشاشة */
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 20px;
+        padding: 0 20px;
+        flex: 1;
+      }
+
+      /* تحسين حجم البطاقات في الشاشات الصغيرة جداً */
+      @media (max-width: 350px) {
+        .container {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: var(--white);
+        border-radius: 20px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        transition: 0.3s ease;
+        cursor: pointer;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .card:hover {
+        transform: translateY(-8px);
+        border-color: var(--primary);
+        box-shadow: 0 10px 25px rgba(192, 57, 43, 0.1);
+      }
+
+      .card i {
+        font-size: 2.8rem;
+        color: var(--primary);
+        margin-bottom: 15px;
+      }
+
+      /* تنسيق Modal المتجاوب */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 3000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(8px);
+      }
+
+      .modal-content {
+        background: white;
+        margin: 5vh auto;
+        width: 90%;
+        max-width: 900px;
+        border-radius: 20px;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: relative;
+        animation: zoomIn 0.3s ease-out;
+      }
+
+      @keyframes zoomIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .close-btn {
+        position: sticky; /* لجعل الزر مرئياً عند النزول لأسفل في الشاشات الصغيرة */
+        top: 15px;
+        right: 15px;
+        float: left;
+        font-size: 35px;
+        cursor: pointer;
+        color: var(--primary);
+        background: white;
+        width: 40px;
+        height: 40px;
+        text-align: center;
+        line-height: 38px;
+        border-radius: 50%;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .img-holder {
+        width: 100%;
+        height: 350px;
+      }
+      .info-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .modal-body {
+        padding: 20px;
+      }
+
+      .lang-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      h2 {
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #eee;
+        padding-bottom: 10px;
+      }
+      p {
+        font-size: 1rem;
+        color: #34495e;
+      }
+
+      footer {
+        background-color: var(--secondary);
+        color: white;
+        text-align: center;
+        padding: 30px 20px;
+        border-top: 5px solid var(--primary);
+      }
+
+      .social-links a {
+        color: white;
+        font-size: 2rem;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .social-links a:hover {
+        color: var(--primary);
+      }
+
+      /* التعديلات الخاصة بالشاشات الصغيرة (الجوال) */
+      @media (max-width: 768px) {
+        header {
+          padding: 40px 15px;
+        }
+        .lang-grid {
+          grid-template-columns: 1fr;
+        } /* جعل النص العربي فوق الإنجليزي */
+        .img-holder {
+          height: 250px;
+        }
+        .text-ar {
+          border-left: none;
+          border-bottom: 1px solid #eee;
+          padding-bottom: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>سوريا : مهد الحضارات</h1>
+      <p style="font-weight: bold">المحافظات السورية</p>
+      <p style="font-size: 0.9rem; opacity: 0.9">
+        مقدمة من : الجالية السورية في جامعة اليرموك
+      </p>
+    </header>
+
+    <div class="container" id="mainGrid"></div>
+
+    <div id="infoModal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <div id="modalImgContainer" class="img-holder"></div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <footer>
+      <div class="footer-text" style="margin-bottom: 10px">
+        © 2026 جميع الحقوق محفوظة | الجالية السورية في جامعة اليرموك
+      </div>
+      <div class="social-links">
+        <a
+          href="https://www.instagram.com/sct_yu?igsh=MTFhb2pyd2JuZXU3aw=="
+          target="_blank"
+        >
+          <i class="fab fa-instagram"></i>
+        </a>
+      </div>
+    </footer>
+
+    <script>
+      const cityData = {
+        damascus: {
+          titleAr: "دمشق",
+          titleEn: "Damascus",
+          icon: "fa-mosque",
+          img: "https://images.pexels.com/photos/34632854/pexels-photo-34632854.jpeg",
+          ar: "تُعرف دمشق القديمة بأسوارها التاريخية وأبوابها السبعة: باب شرقي، باب توما، باب الجابية، باب كيسان، باب السلام، باب الفراديس، وباب الصغير.",
+          en: "Known for its historic walls and seven gates: Bab Sharqi, Bab Tuma, Bab al-Jabiya, Bab Kisan, Bab al-Salam, Bab al-Faradis, and Bab al-Saghir.",
+        },
+        aleppo: {
+          titleAr: "حلب",
+          titleEn: "Aleppo",
+          icon: "fa-gopuram",
+          img: "https://images.pexels.com/photos/36756153/pexels-photo-36756153.jpeg",
+          ar: "مدينة الشهباء وقلعتها الشامخة، مركز التجارة التاريخي على طريق الحرير، مشهورة بأسواقها المسقوفة.",
+          en: "The city of the Citadel, a historic trade hub on the Silk Road, famous for its covered souks and ancient cuisine.",
+        },
+        latakia: {
+          titleAr: "اللاذقية",
+          titleEn: "Latakia",
+          icon: "fa-ship",
+          img: "https://i.postimg.cc/MT5Y53gk/latkia.jpg",
+          ar: "عروس الساحل السوري، تضم أكبر الموانئ وتشتهر بآثار أوغاريت حيث اكتشفت أول أبجدية في التاريخ.",
+          en: "The bride of the Syrian coast, home to the largest port and the ruins of Ugarit.",
+        },
+        tartus: {
+          titleAr: "طرطوس",
+          titleEn: "Tartus",
+          icon: "fa-anchor",
+          img: "https://i.postimg.cc/C1h1Gcj5/1200px-Cours-de-la-forteresse-د-Arouad.jpg",
+          ar: "تتميز بجزيرة أرواد المأهولة الوحيدة في سوريا، وتاريخها الفينيقي العريق.",
+          en: "Home to Arwad Island, Syria's only inhabited island. Known for its Phoenician history.",
+        },
+        homs: {
+          titleAr: "حمص",
+          titleEn: "Homs",
+          icon: "fa-monument",
+          img: "https://i.postimg.cc/XYN4DrZ4/homss3.jpg",
+          ar: "قلب سوريا النابض، تشتهر بقلعة الحصن وكنيسة الزنار وجامع خالد بن الوليد.",
+          en: "The beating heart of Syria, famous for Krak des Chevaliers and its central location.",
+        },
+        hama: {
+          titleAr: "حماة",
+          titleEn: "Hama",
+          icon: "fa-dharmachakra",
+          img: "https://images.pexels.com/photos/36756176/pexels-photo-36756176.jpeg",
+          ar: "مدينة أبي الفداء ونواعير العاصي الأثرية التي لا تزال تدور منذ قرون.",
+          en: "The city of the Norias (ancient waterwheels) on the Orontes River.",
+        },
+        idlib: {
+          titleAr: "إدلب",
+          titleEn: "Idlib",
+          icon: "fa-tree",
+          img: "https://i.postimg.cc/Dz8WHjWv/idlib.jpg",
+          ar: "إدلب الخضراء، موطن الزيتون والآثار المنسية في إيبلا.",
+          en: "Green Idlib, the land of olives and the ancient kingdom of Ebla.",
+        },
+        daraa: {
+          titleAr: "درعا",
+          titleEn: "Daraa",
+          icon: "fa-landmark",
+          img: "https://i.postimg.cc/j2g0pXnV/daraa.webp",
+          ar: "سهل حوران وبوابة الجنوب، تشتهر بآثار بصرى الشام ومسرحها الروماني.",
+          en: "The plains of Hauran and the southern gateway, famous for the Roman theater of Bosra.",
+        },
+        suwayda: {
+          titleAr: "السويداء",
+          titleEn: "As-Suwayda",
+          icon: "fa-gem",
+          img: "https://i.postimg.cc/kMkkbBFr/swidaa.jpg",
+          ar: "جبل العرب، تتميز بصخورها البازلتية السوداء وآثارها الرومانية.",
+          en: "Jabal al-Arab, known for its black basalt rocks and Roman ruins.",
+        },
+        quneitra: {
+          titleAr: "القنيطرة",
+          titleEn: "Quneitra",
+          icon: "fa-dove",
+          img: "https://i.postimg.cc/pVYDDSzq/uc-108.webp",
+          ar: "مدينة الجولان السوري، تتميز بأهميتها الاستراتيجية وطبيعتها الخلابة.",
+          en: "The city of the Golan Heights, characterized by its strategic importance.",
+        },
+        raaqqa: {
+          titleAr: "الرقة",
+          titleEn: "Raqqa",
+          icon: "fa-water",
+          img: "https://i.postimg.cc/K8Jk9KNG/qshdshshsh2.jpg",
+          ar: "درة الفرات، كانت عاصمة الخليفة هارون الرشيد، تشتهر بسورها الأثري.",
+          en: "The pearl of the Euphrates, once the capital of Caliph Harun al-Rashid.",
+        },
+        deir_ezzor: {
+          titleAr: "دير الزور",
+          titleEn: "Deir ez-Zor",
+          icon: "fa-bridge",
+          img: "https://i.postimg.cc/LXxqVSq1/118381216-gettyimages-455301554-jpg.webp",
+          ar: "لؤلؤة الشرق، تشتهر بالجسر المعلق ونهر الفرات العظيم.",
+          en: "The pearl of the East, famous for its suspension bridge and the river.",
+        },
+        hasakah: {
+          titleAr: "الحسكة",
+          titleEn: "Hasakah",
+          icon: "fa-wheat-awn",
+          img: "https://i.postimg.cc/MG9G6yQm/hasaka222.jpg",
+          ar: "الجزيرة السورية وسلة غذاء الوطن، تتميز بتنوعها الثقافي وزراعة القمح.",
+          en: "Syria's breadbasket, known for its incredible cultural diversity.",
+        },
+      };
+
+      const grid = document.getElementById("mainGrid");
+      for (let key in cityData) {
+        grid.innerHTML += `
+          <div class="card" onclick="showCity('${key}')">
+            <i class="fa-solid ${cityData[key].icon}"></i>
+            <h3>${cityData[key].titleAr}</h3>
+            <span>${cityData[key].titleEn}</span>
+          </div>`;
+      }
+
+      function showCity(key) {
+        const city = cityData[key];
+        document.getElementById("modalImgContainer").innerHTML =
+          `<img src="${city.img}" class="info-img" alt="${city.titleEn}">`;
+        document.getElementById("modalBody").innerHTML = `
+          <div class="lang-grid">
+            <div class="text-ar"><h2>${city.titleAr}</h2><p>${city.ar}</p></div>
+            <div class="text-en"><h2>${city.titleEn}</h2><p>${city.en}</p></div>
+          </div>`;
+        document.getElementById("infoModal").style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        document.getElementById("infoModal").style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      window.onclick = (e) => {
+        if (e.target.className === "modal") closeModal();
+      };
+    </script>
+  </body>
+</html>
